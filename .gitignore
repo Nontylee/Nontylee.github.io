@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+
+# 编辑器/系统
+*.swp
+*.swo
+*~

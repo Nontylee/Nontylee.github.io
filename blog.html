@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博客 · Nontylee</title>
+<meta name="description" content="Nontylee的全部博客文章">
+<meta name="author" content="Nontylee">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="topnav"><div class="wrap row">
+<div class="brand"><a href="index.html">Nontylee</a><span class="tagline">保持好奇心</span></div>
+<nav><a href="index.html" class="">首页</a><a href="blog.html" class="active">博客</a><a href="project.html" class="">项目</a><a href="experiment.html" class="">AI 实验</a><a href="yearly.html" class="">年度思考</a><a href="about.html" class="">关于</a><a href="https://github.com/Nontylee" target="_blank" rel="noopener" class="nav-ext" title="GitHub">GitHub ↗</a></nav>
+</div></header>
+
+
+<div class="wrap">
+<div class="page-intro">
+  <h1>博客</h1>
+  <p>共 3 篇，2026。按时间倒序。</p>
+</div>
+
+<div class="cols">
+<main>
+<div class="filter-bar" id="filter"><a href="#" class="active" data-cat="all">全部</a><a href="#thought" data-cat="thought">思考</a></div>
+<div id="posts">
+<section class="yearly-group" data-year="2026" id="y2026"><h2 class="yearly-year">2026 <span class="yearly-count">3 篇</span></h2><ul class="post-list">
+<li data-cat="thought" data-year="2026"><time>2026-08-10</time><a href="posts/pavo-review.html">Pavo 深度体验：一句话生成短片之后，创作成本真的下降了吗？</a><span class="cat">思考</span></li>
+<li data-cat="thought" data-year="2026"><time>2026-08-10</time><a href="posts/ai-knowledge-graphics-skill.html">把审美写进 Skill：一次 AI 知识图解工作流的产品化实验</a><span class="cat">思考</span></li>
+<li data-cat="thought" data-year="2026"><time>2026-08-06</time><a href="posts/second-me-triple-cold-start.html">Second Me 的三重冷启动：用户还没获得价值，就要先交出自己</a><span class="cat">思考</span></li>
+</ul></section>
+</div>
+</main>
+<aside class="sidebar">
+
+<div class="widget">
+  <h3>搜索</h3>
+  <div class="search-box">
+    <input type="search" id="search-input" placeholder="搜索文章关键词…" autocomplete="off">
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="widget">
+  <div class="about-box">
+    <img src="image/avatar.jpeg" alt="Nontylee" class="about-avatar" loading="lazy">
+    <p><strong>Nontylee</strong>，<a href="about.html">个人主页</a>。</p>
+    <p>记录、思考、分享，断断续续写了几年。</p>
+    <p>这里是我的自留地，写代码、做产品、记录成长。</p>
+    <p>慢慢来，比较快。</p>
+  </div>
+</div>
+
+<div class="widget">
+  <h3>微信</h3>
+  <div class="wechat-box">
+    <img src="image/wechat-qr.jpg" alt="微信公众号" class="wechat-qr" loading="lazy">
+    <p class="wechat-cap">扫码关注公众号</p>
+    <p class="wechat-id">个人微信 · <code>sail_design</code></p>
+  </div>
+</div>
+
+<div class="widget">
+  <h3>近期文章</h3>
+  <ul><li><a href="posts/pavo-review.html">Pavo 深度体验：一句话生成短片之后，创作成本真的下降了吗？</a></li><li><a href="posts/ai-knowledge-graphics-skill.html">把审美写进 Skill：一次 AI 知识图解工作流的产品化实验</a></li><li><a href="posts/second-me-triple-cold-start.html">Second Me 的三重冷启动：用户还没获得价值，就要先交出自己</a></li></ul>
+</div>
+
+<div class="widget">
+  <h3>AI 实验</h3>
+  <ul><li><a href="experiment.html">实验一 · 占位标题</a></li><li><a href="experiment.html">实验二 · 占位标题</a></li><li><a href="experiment.html">实验三 · 占位标题</a></li></ul>
+</div>
+
+<div class="widget">
+  <h3>分类</h3>
+  <ul><li><a href="blog.html#thought">思考</a><span class="count">3</span></li></ul>
+</div>
+
+<div class="widget">
+  <h3>归档</h3>
+  <ul><li><a href="blog.html#y2026">2026</a><span class="count">3</span></li></ul>
+</div>
+
+<div class="widget">
+  <h3>订阅</h3>
+  <ul>
+    <li><a href="#" title="RSS Feed">RSS Feed <span class="rss-badge">📡</span></a></li>
+  </ul>
+</div>
+
+<div class="widget">
+  <h3>外站</h3>
+  <ul>
+    <li><a href="https://github.com/Nontylee">GitHub</a></li>
+    <li><a href="#">外站链接</a></li>
+  </ul>
+</div>
+
+</aside>
+</div>
+</div>
+
+<script>
+(function() {
+  var bar = document.getElementById('filter');
+  var list = document.getElementById('posts');
+  function applyCat(cat) {
+    bar.querySelectorAll('a').forEach(function(x) { x.classList.toggle('active', x.getAttribute('data-cat') === cat); });
+    list.querySelectorAll('section.yearly-group').forEach(function(sec) {
+      var visible = 0;
+      sec.querySelectorAll('li').forEach(function(li) {
+        var match = (cat === 'all' || li.getAttribute('data-cat') === cat);
+        li.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      sec.style.display = visible ? '' : 'none';
+    });
+  }
+  bar.addEventListener('click', function(e) {
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    applyCat(a.getAttribute('data-cat'));
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+  if (location.hash) {
+    var h = location.hash.slice(1);
+    if (h.startsWith('y')) {
+      // year anchor — let browser scroll naturally
+    } else {
+      applyCat(h);
+    }
+  }
+})();
+</script>
+
+<footer class="site-foot"><div class="wrap">
+<a href="https://github.com/Nontylee">GitHub</a>
+<a href="blog.html">博客</a><a href="project.html">项目</a>
+<a href="experiment.html">AI 实验</a>
+<a href="yearly.html">年度思考</a>
+<a href="#">RSS</a>
+<a href="about.html">关于</a>
+<div class="copyright">© Nontylee · 保持好奇心</div>
+</div></footer>
+</body>
+</html>
